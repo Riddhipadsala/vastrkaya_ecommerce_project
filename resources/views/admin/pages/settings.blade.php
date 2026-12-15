@@ -93,6 +93,32 @@
                 </div>
             </div>
 
+               <!-- 3. Delivery Charge -->
+                <div class="col-md-4">
+                    <label class="vk-form-label fw-bold mb-1" for="deliveryCharge">
+                        Delivery Charge (&#8377;) <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-surface text-muted border-end-0 font-13">&#8377;</span>
+                        <input type="number" 
+                               step="1" 
+                               min="0" 
+                               name="delivery_charge" 
+                               id="deliveryCharge"
+                               class="form-control vk-form-control border-start-0 @error('delivery_charge') is-invalid @enderror" 
+                               placeholder="0" 
+                               value="{{ old('delivery_charge', $setting->delivery_charge ?? 0) }}" 
+                               required>
+                    </div>
+                    <small class="text-muted font-11 d-block mt-1">
+                        Delivery Charge apply on the order.
+                    </small>
+                    @error('delivery_charge')
+                        <div class="text-danger font-12 mt-1">{{ $message }}</div>
+                    @enderror
+                </div>
+            </div>
+
 {{-- another duplicate element --}}
             
             <div class="row g-4">
