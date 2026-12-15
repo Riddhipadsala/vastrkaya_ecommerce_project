@@ -48,7 +48,7 @@ class OrderInfoNotification extends Notification implements ShouldQueue
     {
         return [
             'title' => 'New Order Info Received',
-            'message' => 'Your Order has been '. $this->order->order_status ,
+            'message' => '#'. $this->order->id .' Order has been '. $this->order->order_status ,
             'order_id' => $this->order->id,
             'order_status' => $this->order->order_status,
             'user'=> $this->order->user->name ?? 'Customer',

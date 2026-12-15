@@ -65,6 +65,14 @@ class PaymentController extends Controller
             foreach($sortedCartItems as $cartItem){
                 
                 $product = Product::where('id', $cartItem->product_id)->lockForUpdate()->firstOrFail(); 
+
+                $productStock = $product->stock;
+                $cartItemStock = $cartItem->quantity;
+
+                if($productStock < $cartItemStock) {
+                    throw new \RuntimeException("{$product->name} is out of stock!");
+                }
+
                 $product->decrement('stock', $cartItem->quantity);
                 
                 OrderItem::create([

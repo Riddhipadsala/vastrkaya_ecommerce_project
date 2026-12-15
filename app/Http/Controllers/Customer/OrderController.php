@@ -53,6 +53,7 @@ class OrderController extends Controller
         return view('customer.order-details', compact('selectedAddress', 'products', 'order', 'setting','orderItems'));
     }
 
+
     public function orderCancel(int $id, SendEmail $sendEmail) {
         
         $order = Order::with('orderItems.product','payment')->where('id',$id)->first();
@@ -63,13 +64,7 @@ class OrderController extends Controller
 
         Stripe::setApiKey(config('services.stripe.secret'));
 
-         if($order->payment->payment_method == 'online') {
-            $refund = Refund::create([
-                'payment_intent'=> $order->payment->payment_intent_id,
-            ]);
-        }
-
-        DB::transaction(function() use($order, $refund) {
+        DB::transaction(function() use($order) {
             
             foreach($order->orderItems as $oi) {
                 $product = Product::findOrFail($oi->product_id);
@@ -83,10 +78,16 @@ class OrderController extends Controller
             ]);
     
             if($order->payment->payment_method == 'online') {
+                
+                $refund = Refund::create([
+                    'payment_intent'=> $order->payment->payment_intent_id,
+                ]);
+
                 $order->payment->update([
                     'payment_status' => 'refund',
                     'payment_intent_id'=> $refund->id
                 ]);
+
             }else {
                 $order->payment->update([
                     'payment_status'=> 'cancelled'
