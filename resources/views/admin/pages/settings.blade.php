@@ -40,9 +40,6 @@
                 </h5>
             </div>
 
-
-{{-- another duplicate element --}}
-            
             <div class="row g-4">
 
                 <!-- 2. Free Delivery Amount -->
